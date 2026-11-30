@@ -63,20 +63,26 @@ def main():
                             "commit_metadata": "fixed check identity and timestamp"}
         run("wyag init", [str(ROOT / "wyag"), "init", str(target)])
         run("Git control init", ["git", "-c", "init.defaultBranch=master", "init", "-q"], cwd=control)
-        # Wyag adds new entries in argument order; reverse the inputs so the
-        # resulting index order matches Git's path-sorted index for this check.
-        run("wyag stage fixture", [str(ROOT / "wyag"), "add", "space name.txt", "notes.txt"], cwd=target)
+        # Stage one path at a time in Git's path order.  cmd_add builds a set
+        # from its arguments, so multi-path insertion order is not stable.
+        run("wyag stage notes fixture", [str(ROOT / "wyag"), "add", "notes.txt"], cwd=target)
+        run("wyag stage spaced fixture", [str(ROOT / "wyag"), "add", "space name.txt"], cwd=target)
         run("Git stage fixture", ["git", "add", "notes.txt", "space name.txt"], cwd=control)
         (target / "notes.txt").write_text("alpha edited\n", encoding="utf-8")
         (control / "notes.txt").write_text("alpha edited\n", encoding="utf-8")
-        wyag_entries = {entry.name: entry.sha for entry in libwyag.index_read(libwyag.repo_find(str(target))).entries}
+        wyag_index = libwyag.index_read(libwyag.repo_find(str(target)))
+        wyag_entries = {entry.name: (f"{entry.mode_type:02o}{entry.mode_perms:04o}", entry.sha)
+                        for entry in wyag_index.entries}
         git_stage = run("Git staged index", ["git", "ls-files", "--stage"], cwd=control).stdout
-        git_entries = {line.split("\t", 1)[1]: line.split()[1] for line in git_stage.splitlines()}
+        git_entries = {line.split("\t", 1)[1]: (line.split()[0], line.split()[1])
+                       for line in git_stage.splitlines()}
         staged = run("Git staged paths", ["git", "diff", "--cached", "--name-only"], cwd=control).stdout.splitlines()
         unstaged = run("Git unstaged paths", ["git", "diff", "--name-only"], cwd=control).stdout.splitlines()
         index_state = {"wyag_index": wyag_entries, "git_index": git_entries,
                        "staged_paths": staged, "unstaged_paths": unstaged}
-        assert wyag_entries == git_entries and staged == ["notes.txt", "space name.txt"] and unstaged == ["notes.txt"], index_state
+        ordered_paths = [entry.name for entry in wyag_index.entries]
+        assert (wyag_entries == git_entries and ordered_paths == ["notes.txt", "space name.txt"]
+                and staged == ["notes.txt", "space name.txt"] and unstaged == ["notes.txt"]), index_state
         record("staged and unstaged fixture", ["index_read", "git ls-files --stage", "git diff"], base,
                ["matching index", "two staged paths", "notes.txt unstaged"], index_state)
 

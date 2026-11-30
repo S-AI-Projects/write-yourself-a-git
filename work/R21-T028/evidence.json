@@ -56,7 +56,7 @@
       "arguments": [
         "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/wyag",
         "init",
-        "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo"
+        "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo"
       ],
       "cwd": "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git",
       "expected": {
@@ -77,7 +77,7 @@
         "init",
         "-q"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -88,14 +88,30 @@
       }
     },
     {
-      "name": "wyag stage fixture",
+      "name": "wyag stage notes fixture",
       "arguments": [
         "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/wyag",
         "add",
-        "space name.txt",
         "notes.txt"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "wyag stage spaced fixture",
+      "arguments": [
+        "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/wyag",
+        "add",
+        "space name.txt"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": {
         "exit_status": 0
       },
@@ -113,7 +129,7 @@
         "notes.txt",
         "space name.txt"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -130,7 +146,7 @@
         "ls-files",
         "--stage"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -148,7 +164,7 @@
         "--cached",
         "--name-only"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -165,7 +181,7 @@
         "diff",
         "--name-only"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -182,7 +198,7 @@
         "git ls-files --stage",
         "git diff"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc",
       "expected": [
         "matching index",
         "two staged paths",
@@ -190,12 +206,24 @@
       ],
       "actual": {
         "wyag_index": {
-          "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
-          "space name.txt": "9495c3c5a31810439c36d49aad161b7f3db75d09"
+          "notes.txt": [
+            "100644",
+            "4a58007052a65fbc2fc3f910f2855f45a4058e74"
+          ],
+          "space name.txt": [
+            "100644",
+            "9495c3c5a31810439c36d49aad161b7f3db75d09"
+          ]
         },
         "git_index": {
-          "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
-          "space name.txt": "9495c3c5a31810439c36d49aad161b7f3db75d09"
+          "notes.txt": [
+            "100644",
+            "4a58007052a65fbc2fc3f910f2855f45a4058e74"
+          ],
+          "space name.txt": [
+            "100644",
+            "9495c3c5a31810439c36d49aad161b7f3db75d09"
+          ]
         },
         "staged_paths": [
           "notes.txt",
@@ -212,7 +240,7 @@
         "git",
         "write-tree"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": {
         "exit_status": 0
       },
@@ -228,7 +256,7 @@
         "git",
         "write-tree"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -248,7 +276,7 @@
         "-w",
         "--stdin"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": {
         "exit_status": 0
       },
@@ -268,7 +296,7 @@
         "-w",
         "--stdin"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -286,7 +314,7 @@
         "refs/heads/master",
         "793624ff29d630615e48fd3396e433af2a5c916e"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": {
         "exit_status": 0
       },
@@ -304,7 +332,7 @@
         "refs/heads/master",
         "793624ff29d630615e48fd3396e433af2a5c916e"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -321,7 +349,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -338,7 +366,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": {
         "exit_status": 0
       },
@@ -353,7 +381,7 @@
       "arguments": [
         "wyag rev-parse HEAD"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": "793624ff29d630615e48fd3396e433af2a5c916e\n",
       "actual": "793624ff29d630615e48fd3396e433af2a5c916e\n"
     },
@@ -366,7 +394,7 @@
         "commit",
         "HEAD"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": {
         "exit_status": 0
       },
@@ -381,7 +409,7 @@
       "arguments": [
         "wyag rev-parse --wyag-type commit HEAD"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": "793624ff29d630615e48fd3396e433af2a5c916e\n",
       "actual": "793624ff29d630615e48fd3396e433af2a5c916e\n"
     },
@@ -392,7 +420,7 @@
         "rev-parse",
         "HEAD^{tree}"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/git-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/git-repo",
       "expected": {
         "exit_status": 0
       },
@@ -411,7 +439,7 @@
         "tree",
         "HEAD"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": {
         "exit_status": 0
       },
@@ -426,7 +454,7 @@
       "arguments": [
         "wyag rev-parse --wyag-type tree HEAD"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": "aaae46c94bd717776c809f6b752aa2d57ac0af0b\n",
       "actual": "aaae46c94bd717776c809f6b752aa2d57ac0af0b\n"
     },
@@ -439,7 +467,7 @@
         "invalid",
         "HEAD"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": {
         "exit_status": 2
       },
@@ -454,7 +482,7 @@
       "arguments": [
         "wyag rev-parse --wyag-type invalid HEAD"
       ],
-      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl/wyag-repo",
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc/wyag-repo",
       "expected": "ref: refs/heads/master\n",
       "actual": "ref: refs/heads/master\n"
     },
@@ -468,7 +496,7 @@
         "temporary directory removed": true
       },
       "actual": {
-        "temporary directory": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-fg7jfujl",
+        "temporary directory": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t028-88hvfvnc",
         "removed": true
       }
     }
